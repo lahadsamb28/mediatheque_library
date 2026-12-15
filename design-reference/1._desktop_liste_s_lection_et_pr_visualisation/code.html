@@ -1,0 +1,516 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bibliothèque de fichiers — LABEAU (Desktop)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'selection-tint': '#EAF1FF',
+        'selection-border': '#0060A9',
+        'light-primary': '#004E8B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0066B3',
+        'light-on-primary-container': '#D2E3FF',
+        'light-secondary': '#49607F',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C1D9FD',
+        'light-on-secondary-container': '#485F7E',
+        'light-tertiary': '#7C3900',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A04C01',
+        'light-on-tertiary-container': '#FFDAC6',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F9FF',
+        'light-on-background': '#191C21',
+        'light-surface': '#F8F9FF',
+        'light-surface-dim': '#D8DAE1',
+        'light-surface-bright': '#F8F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FA',
+        'light-surface-container': '#ECEEF5',
+        'light-surface-container-high': '#E6E8EF',
+        'light-surface-container-highest': '#E1E2E9',
+        'light-on-surface': '#191C21',
+        'light-surface-variant': '#DDE3EF',
+        'light-on-surface-variant': '#414751',
+        'light-outline': '#717782',
+        'light-outline-variant': '#C1C7D3',
+        'light-inverse-surface': '#2D3136',
+        'light-inverse-on-surface': '#EFF0F8',
+        'light-inverse-primary': '#A2C9FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#A2C9FF',
+        'dark-on-primary': '#00315B',
+        'dark-primary-container': '#0066B3',
+        'dark-on-primary-container': '#D2E3FF',
+        'dark-secondary': '#B0C8EC',
+        'dark-on-secondary': '#19314E',
+        'dark-secondary-container': '#334A68',
+        'dark-on-secondary-container': '#A2BADD',
+        'dark-tertiary': '#FFB689',
+        'dark-on-tertiary': '#512300',
+        'dark-tertiary-container': '#A04C01',
+        'dark-on-tertiary-container': '#FFDAC6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101418',
+        'dark-on-background': '#E1E2E9',
+        'dark-surface': '#101418',
+        'dark-surface-dim': '#101418',
+        'dark-surface-bright': '#36393F',
+        'dark-surface-container-lowest': '#0B0E13',
+        'dark-surface-container-low': '#191C21',
+        'dark-surface-container': '#1D2025',
+        'dark-surface-container-high': '#272A2F',
+        'dark-surface-container-highest': '#32353A',
+        'dark-on-surface': '#E1E2E9',
+        'dark-surface-variant': '#414751',
+        'dark-on-surface-variant': '#C1C7D3',
+        'dark-outline': '#8B919C',
+        'dark-outline-variant': '#414751',
+        'dark-inverse-surface': '#E1E2E9',
+        'dark-inverse-on-surface': '#2D3136',
+        'dark-inverse-primary': '#0060A9',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-lg-mobile': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;family=Poppins:wght@600&amp;family=Spline+Sans+Mono:wght@400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background text-light-on-background font-body min-h-[1024px] relative" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Formulaire métier LABEAU en arrière-plan -->
+  <div class="min-h-[1024px] bg-light-background" aria-hidden="true" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-xl py-gutter-lg">
+      <div class="max-w-6xl mx-auto flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md">
+          <span class="w-9 h-9 rounded-DEFAULT bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-title-sm">SE</span>
+          <div>
+            <p class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">SEN&#39;EAU — LABEAU</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Suivi de la qualité de l&#39;eau potable</p>
+          </div>
+        </div>
+        <span class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-variant text-light-on-surface-variant font-label text-label-md" data-design-text-token="label-md">Agent Laboratoire • Dakar</span>
+      </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-gutter-xl py-section">
+      <div class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="border-b border-light-outline-variant pb-gutter-md">
+          <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Fiche d&#39;analyse physico-chimique — Lot #012</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Station de traitement de Keur Momar Sarr • Campagne Décembre 2026</p>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Référence prélèvement</span>
+            <div class="px-gutter-md py-gutter-sm rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">PREL-2026-12-012</div>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Point de contrôle</span>
+            <div class="px-gutter-md py-gutter-sm rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-low font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Réservoir principal — Sortie filtre B</div>
+          </div>
+        </div>
+        <div class="flex flex-col gap-gutter-sm pt-gutter-sm">
+          <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Pièce justificative</span>
+          <div class="p-gutter-lg rounded-DEFAULT border border-dashed border-light-outline-variant bg-light-surface-container-low flex items-center justify-between gap-gutter-md">
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Aucun fichier sélectionné</span>
+            <span class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-DEFAULT border border-light-primary bg-light-surface-container-lowest text-light-primary font-label text-label-lg" data-design-text-token="label-lg">Choisir dans la bibliothèque</span>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Voile d'arrière-plan et modale large sur ordinateur -->
+  <div class="fixed inset-0 z-20 bg-light-scrim/45 flex items-center justify-center p-gutter-xl">
+    <div data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="w-full max-w-5xl rounded-md border border-light-outline-variant bg-light-surface-container-lowest shadow-2xl flex flex-col overflow-hidden">
+      <!-- En-tête de la modale -->
+      <header class="flex items-center justify-between gap-gutter-md px-gutter-xl py-gutter-lg border-b border-light-outline-variant bg-light-surface-container-lowest">
+        <div class="flex items-center gap-gutter-md">
+          <h2 id="modal-title" class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Bibliothèque de fichiers</h2>
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" aria-label="Application hôte : LABEAU" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-variant text-light-on-surface-variant font-label text-label-md">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">apps</span>
+            <span data-design-text-token="label-md">LABEAU</span>
+          </span>
+        </div>
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Fermer la bibliothèque" class="inline-flex items-center justify-center w-9 h-9 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <!-- Corps deux colonnes : liste à gauche, prévisualisation à droite -->
+      <div class="grid grid-cols-12 bg-light-surface">
+        <!-- Colonne gauche : recherche + liste compacte + pagination -->
+        <section class="col-span-7 border-r border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md bg-light-surface-container-lowest">
+          <!-- Champ de recherche -->
+          <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" onsubmit="return false;" class="relative flex items-center w-full">
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+            <input id="file-search-input" type="search" aria-label="Rechercher par nom de fichier" placeholder="Rechercher par nom de fichier" class="w-full pl-10 pr-10 py-gutter-sm rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary">
+            <button id="clear-search-btn" type="button" aria-label="Effacer la saisie" class="absolute right-2 inline-flex items-center justify-center w-7 h-7 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+            </button>
+          </form>
+
+          <!-- En-tête de liste -->
+          <div class="flex items-center justify-between px-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Fichiers récents (14)</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Tri : plus récents d&#39;abord</span>
+          </div>
+
+          <!-- Liste compacte des fichiers -->
+          <ul id="file-list" data-component-id="list-interactive" data-component-type="list" data-component-variant="interactive" role="listbox" aria-label="Fichiers enregistrés dans LABEAU" class="flex flex-col gap-gutter-xs">
+            <!-- Item 1 : PDF -->
+            <li role="option" aria-selected="false" data-file-id="f1">
+              <button type="button" onclick="selectFile(&#39;f1&#39;)" class="file-row w-full flex items-center gap-gutter-md p-gutter-md rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-left hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+                <span class="w-10 h-10 rounded-sm bg-light-error-container/50 border border-light-outline-variant flex items-center justify-center shrink-0 text-light-error">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">picture_as_pdf</span>
+                </span>
+                <span class="min-w-0 flex-1 flex flex-col gap-gutter-xs">
+                  <span class="font-title text-title-sm text-light-on-surface break-words" data-design-text-token="title-sm">Rapport-analyse-eau-novembre.pdf</span>
+                  <span class="flex flex-wrap items-center gap-gutter-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">
+                    <span>PDF</span>
+                    <span>•</span>
+                    <span>2,4 Mo</span>
+                    <span>•</span>
+                    <span>08/12/2026</span>
+                    <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container-low font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Analyses</span>
+                  </span>
+                </span>
+                <span class="check-badge hidden w-6 h-6 rounded-full bg-light-primary text-light-on-primary items-center justify-center shrink-0" aria-hidden="true">
+                  <span class="material-symbols-outlined text-[16px]">check</span>
+                </span>
+              </button>
+            </li>
+
+            <!-- Item 2 : JPG sélectionné par défaut -->
+            <li role="option" aria-selected="true" data-file-id="f2">
+              <button type="button" onclick="selectFile(&#39;f2&#39;)" class="file-row w-full flex items-center gap-gutter-md p-gutter-md rounded-DEFAULT border-2 border-selection-border bg-selection-tint text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCzraqp3UyIArFg2MOyvd-yw9YuARIXzj9Sf29gTxPGaiVRaekEM3MnwIC0ebuACvhqP1JKUXb1rMtf_ufKKbctHTv4zfc-pbSjfBGPc0FRVoxMveEwvpiSqwGF3mfhoLnFrPnuXZiop6DtCUJBZr23xvDyVm71RxYfoKfLJxKpqctbNU7wRixEYIpuQ26G8LghjmRag3dw9PlxRO6m4YcocBtd2e8BuIShpFaAwXM2D1v1HDjXSXxn6WqA0wg" alt="Aperçu miniature de Prelevement-Lot-012.jpg" class="w-10 h-10 rounded-sm object-cover border border-light-outline-variant shrink-0">
+                <span class="min-w-0 flex-1 flex flex-col gap-gutter-xs">
+                  <span class="font-title text-title-sm text-light-on-surface break-words" data-design-text-token="title-sm">Prelevement-Lot-012.jpg</span>
+                  <span class="flex flex-wrap items-center gap-gutter-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">
+                    <span>JPG</span>
+                    <span>•</span>
+                    <span>1,8 Mo</span>
+                    <span>•</span>
+                    <span>07/12/2026</span>
+                    <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Prélèvements</span>
+                  </span>
+                </span>
+                <span class="check-badge flex w-6 h-6 rounded-full bg-light-primary text-light-on-primary items-center justify-center shrink-0" aria-hidden="true">
+                  <span class="material-symbols-outlined text-[16px]">check</span>
+                </span>
+              </button>
+            </li>
+
+            <!-- Item 3 : XLSX -->
+            <li role="option" aria-selected="false" data-file-id="f3">
+              <button type="button" onclick="selectFile(&#39;f3&#39;)" class="file-row w-full flex items-center gap-gutter-md p-gutter-md rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-left hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+                <span class="w-10 h-10 rounded-sm bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center shrink-0 text-light-primary">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">table_view</span>
+                </span>
+                <span class="min-w-0 flex-1 flex flex-col gap-gutter-xs">
+                  <span class="font-title text-title-sm text-light-on-surface break-words" data-design-text-token="title-sm">Resultats-physico-chimiques.xlsx</span>
+                  <span class="flex flex-wrap items-center gap-gutter-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">
+                    <span>XLSX</span>
+                    <span>•</span>
+                    <span>485 Ko</span>
+                    <span>•</span>
+                    <span>05/12/2026</span>
+                    <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container-low font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Laboratoire</span>
+                  </span>
+                </span>
+                <span class="check-badge hidden w-6 h-6 rounded-full bg-light-primary text-light-on-primary items-center justify-center shrink-0" aria-hidden="true">
+                  <span class="material-symbols-outlined text-[16px]">check</span>
+                </span>
+              </button>
+            </li>
+
+            <!-- Item 4 : Nom long lisible -->
+            <li role="option" aria-selected="false" data-file-id="f4">
+              <button type="button" onclick="selectFile(&#39;f4&#39;)" class="file-row w-full flex items-center gap-gutter-md p-gutter-md rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-left hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+                <span class="w-10 h-10 rounded-sm bg-light-error-container/50 border border-light-outline-variant flex items-center justify-center shrink-0 text-light-error">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">picture_as_pdf</span>
+                </span>
+                <span class="min-w-0 flex-1 flex flex-col gap-gutter-xs">
+                  <span class="font-title text-title-sm text-light-on-surface break-words" data-design-text-token="title-sm">Compte-rendu-controle-qualite-station-keur-momar-sarr-2026-T4.pdf</span>
+                  <span class="flex flex-wrap items-center gap-gutter-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">
+                    <span>PDF</span>
+                    <span>•</span>
+                    <span>4,1 Mo</span>
+                    <span>•</span>
+                    <span>03/12/2026</span>
+                    <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container-low font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Qualité</span>
+                  </span>
+                </span>
+                <span class="check-badge hidden w-6 h-6 rounded-full bg-light-primary text-light-on-primary items-center justify-center shrink-0" aria-hidden="true">
+                  <span class="material-symbols-outlined text-[16px]">check</span>
+                </span>
+              </button>
+            </li>
+
+            <!-- Item 5 : sans module -->
+            <li role="option" aria-selected="false" data-file-id="f5">
+              <button type="button" onclick="selectFile(&#39;f5&#39;)" class="file-row w-full flex items-center gap-gutter-md p-gutter-md rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-left hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+                <span class="w-10 h-10 rounded-sm bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center shrink-0 text-light-secondary">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">image</span>
+                </span>
+                <span class="min-w-0 flex-1 flex flex-col gap-gutter-xs">
+                  <span class="font-title text-title-sm text-light-on-surface break-words" data-design-text-token="title-sm">Courbe-turbidite-usine-niayes.png</span>
+                  <span class="flex flex-wrap items-center gap-gutter-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">
+                    <span>PNG</span>
+                    <span>•</span>
+                    <span>920 Ko</span>
+                    <span>•</span>
+                    <span>01/12/2026</span>
+                  </span>
+                </span>
+                <span class="check-badge hidden w-6 h-6 rounded-full bg-light-primary text-light-on-primary items-center justify-center shrink-0" aria-hidden="true">
+                  <span class="material-symbols-outlined text-[16px]">check</span>
+                </span>
+              </button>
+            </li>
+          </ul>
+
+          <!-- Pagination -->
+          <nav aria-label="Pagination des fichiers" class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
+            <button data-component-id="button-pagination-disabled" data-component-type="button" data-component-variant="secondary" type="button" disabled class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-DEFAULT border border-light-outline-variant bg-light-surface-container text-light-on-surface-variant font-label text-label-md cursor-not-allowed">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_left</span>
+              <span data-design-text-token="label-md">Précédent</span>
+            </button>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Page 1 sur 3</span>
+            <button data-component-id="button-pagination" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span data-design-text-token="label-md">Suivant</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+            </button>
+          </nav>
+        </section>
+
+        <!-- Colonne droite : Panneau de prévisualisation -->
+        <aside id="preview-panel" class="col-span-5 p-gutter-lg bg-light-surface-container-low flex flex-col gap-gutter-md" aria-label="Aperçu du fichier sélectionné">
+          <div class="flex items-center justify-between">
+            <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Aperçu</h3>
+            <span id="preview-format-badge" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">JPG</span>
+          </div>
+
+          <!-- Zone visuelle d'aperçu -->
+          <div id="preview-visual" class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-sm flex items-center justify-center min-h-[260px]">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCzraqp3UyIArFg2MOyvd-yw9YuARIXzj9Sf29gTxPGaiVRaekEM3MnwIC0ebuACvhqP1JKUXb1rMtf_ufKKbctHTv4zfc-pbSjfBGPc0FRVoxMveEwvpiSqwGF3mfhoLnFrPnuXZiop6DtCUJBZr23xvDyVm71RxYfoKfLJxKpqctbNU7wRixEYIpuQ26G8LghjmRag3dw9PlxRO6m4YcocBtd2e8BuIShpFaAwXM2D1v1HDjXSXxn6WqA0wg" alt="Aperçu de Prelevement-Lot-012.jpg" class="w-full h-56 object-cover rounded-DEFAULT">
+          </div>
+
+          <!-- Métadonnées du fichier sélectionné -->
+          <div class="rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col gap-gutter-sm">
+            <p id="preview-filename" class="font-title text-title-sm text-light-on-surface break-words" data-design-text-token="title-sm">Prelevement-Lot-012.jpg</p>
+            <dl class="grid grid-cols-2 gap-x-gutter-md gap-y-gutter-xs">
+              <div>
+                <dt class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Format</dt>
+                <dd id="preview-format" class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">Image JPEG</dd>
+              </div>
+              <div>
+                <dt class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Taille</dt>
+                <dd id="preview-size" class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">1,8 Mo</dd>
+              </div>
+              <div>
+                <dt class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Ajouté le</dt>
+                <dd id="preview-date" class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">07/12/2026</dd>
+              </div>
+              <div>
+                <dt class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Module</dt>
+                <dd id="preview-module" class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Prélèvements</dd>
+              </div>
+            </dl>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Pied de modale fixe avec Annuler et Utiliser ce fichier -->
+      <footer class="flex flex-wrap items-center justify-between gap-gutter-md px-gutter-xl py-gutter-lg border-t border-light-outline-variant bg-light-surface-container-lowest">
+        <p id="selection-summary" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+          Fichier sélectionné : <strong class="text-light-on-surface">Prelevement-Lot-012.jpg</strong>
+        </p>
+        <div class="flex items-center gap-gutter-md shrink-0">
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Annuler</span>
+          </button>
+          <button id="confirm-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-DEFAULT bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+            <span data-design-text-token="label-lg">Utiliser ce fichier</span>
+          </button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script data-stitch-original-script="8ed924df30c7025e===../../images/prelevement_lot_012.jpg">
+    const FILES = {
+      f1: {
+        name: 'Rapport-analyse-eau-novembre.pdf',
+        ext: 'PDF',
+        formatLabel: 'Document PDF',
+        size: '2,4 Mo',
+        date: '08/12/2026',
+        module: 'Analyses',
+        previewType: 'pdf'
+      },
+      f2: {
+        name: 'Prelevement-Lot-012.jpg',
+        ext: 'JPG',
+        formatLabel: 'Image JPEG',
+        size: '1,8 Mo',
+        date: '07/12/2026',
+        module: 'Prélèvements',
+        previewType: 'image',
+        src: 'https://lh3.googleusercontent.com/aida/ALJJyrCzraqp3UyIArFg2MOyvd-yw9YuARIXzj9Sf29gTxPGaiVRaekEM3MnwIC0ebuACvhqP1JKUXb1rMtf_ufKKbctHTv4zfc-pbSjfBGPc0FRVoxMveEwvpiSqwGF3mfhoLnFrPnuXZiop6DtCUJBZr23xvDyVm71RxYfoKfLJxKpqctbNU7wRixEYIpuQ26G8LghjmRag3dw9PlxRO6m4YcocBtd2e8BuIShpFaAwXM2D1v1HDjXSXxn6WqA0wg'
+      },
+      f3: {
+        name: 'Resultats-physico-chimiques.xlsx',
+        ext: 'XLSX',
+        formatLabel: 'Classeur Excel',
+        size: '485 Ko',
+        date: '05/12/2026',
+        module: 'Laboratoire',
+        previewType: 'unavailable'
+      },
+      f4: {
+        name: 'Compte-rendu-controle-qualite-station-keur-momar-sarr-2026-T4.pdf',
+        ext: 'PDF',
+        formatLabel: 'Document PDF',
+        size: '4,1 Mo',
+        date: '03/12/2026',
+        module: 'Qualité',
+        previewType: 'pdf'
+      },
+      f5: {
+        name: 'Courbe-turbidite-usine-niayes.png',
+        ext: 'PNG',
+        formatLabel: 'Image PNG',
+        size: '920 Ko',
+        date: '01/12/2026',
+        module: 'Non renseigné',
+        previewType: 'image-placeholder'
+      }
+    };
+
+    function selectFile(id) {
+      const file = FILES[id];
+      if (!file) return;
+
+      document.querySelectorAll('#file-list > li').forEach(li => {
+        const isSelected = li.dataset.fileId === id;
+        li.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+        const btn = li.querySelector('.file-row');
+        const badge = li.querySelector('.check-badge');
+        if (isSelected) {
+          btn.className = 'file-row w-full flex items-center gap-gutter-md p-gutter-md rounded-DEFAULT border-2 border-selection-border bg-selection-tint text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change';
+          badge.classList.remove('hidden');
+          badge.classList.add('flex');
+        } else {
+          btn.className = 'file-row w-full flex items-center gap-gutter-md p-gutter-md rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-left hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change';
+          badge.classList.add('hidden');
+          badge.classList.remove('flex');
+        }
+      });
+
+      document.getElementById('preview-format-badge').textContent = file.ext;
+      document.getElementById('preview-filename').textContent = file.name;
+      document.getElementById('preview-format').textContent = file.formatLabel;
+      document.getElementById('preview-size').textContent = file.size;
+      document.getElementById('preview-date').textContent = file.date;
+      document.getElementById('preview-module').textContent = file.module;
+      document.getElementById('selection-summary').innerHTML = 'Fichier sélectionné : <strong class="text-light-on-surface">' + file.name + '</strong>';
+
+      const visual = document.getElementById('preview-visual');
+      if (file.previewType === 'image') {
+        visual.innerHTML = '<img src="' + file.src + '" alt="Aperçu de ' + file.name + '" class="w-full h-56 object-cover rounded-DEFAULT" />';
+      } else if (file.previewType === 'pdf') {
+        visual.innerHTML = '<div class="w-full h-56 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col justify-between"><div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm"><span class="font-label text-label-md text-light-primary">SEN\'EAU • LABEAU</span><span class="font-mono text-mono-sm text-light-on-surface-variant">Page 1 / 4</span></div><div class="flex flex-col gap-gutter-sm my-auto"><div class="h-3 w-3/4 rounded-sm bg-light-surface-container-highest"></div><div class="h-2.5 w-full rounded-sm bg-light-surface-container-high"></div><div class="h-2.5 w-5/6 rounded-sm bg-light-surface-container-high"></div><div class="h-2.5 w-2/3 rounded-sm bg-light-surface-container-high"></div></div><div class="flex items-center gap-gutter-xs text-light-error"><span class="material-symbols-outlined text-[18px]">picture_as_pdf</span><span class="font-body text-body-sm text-light-on-surface-variant">Aperçu PDF prêt</span></div></div>';
+      } else if (file.previewType === 'unavailable') {
+        visual.innerHTML = '<div class="flex flex-col items-center justify-center text-center gap-gutter-sm p-gutter-lg"><span class="w-14 h-14 rounded-full bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center text-light-primary"><span class="material-symbols-outlined text-[28px]">table_view</span></span><p class="font-title text-title-sm text-light-on-surface">Aperçu indisponible</p><p class="font-body text-body-sm text-light-on-surface-variant max-w-xs">Le format XLSX ne peut pas être prévisualisé ici. Vous pouvez tout de même sélectionner ce fichier.</p></div>';
+      } else {
+        visual.innerHTML = '<div class="flex flex-col items-center justify-center text-center gap-gutter-sm p-gutter-lg"><span class="w-14 h-14 rounded-full bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center text-light-secondary"><span class="material-symbols-outlined text-[28px]">image</span></span><p class="font-body text-body-sm text-light-on-surface-variant">Aperçu image PNG</p></div>';
+      }
+    }
+
+    const searchInput = document.getElementById('file-search-input');
+    const clearBtn = document.getElementById('clear-search-btn');
+    searchInput.addEventListener('input', () => {
+      const q = searchInput.value.trim().toLowerCase();
+      document.querySelectorAll('#file-list > li').forEach(li => {
+        const name = FILES[li.dataset.fileId].name.toLowerCase();
+        li.style.display = name.includes(q) ? '' : 'none';
+      });
+    });
+    clearBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      searchInput.dispatchEvent(new Event('input'));
+      searchInput.focus();
+    });
+  </script>
+
+
+</body></html>

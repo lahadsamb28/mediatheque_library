@@ -1,0 +1,10 @@
+{
+  "/minio-gateway": {
+    "target": "http://10.106.99.95:9095",
+    "secure": false,
+    "changeOrigin": true,
+    "pathRewrite": {
+      "^/minio-gateway": ""
+    }
+  }
+}

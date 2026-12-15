@@ -1,0 +1,13 @@
+<header class="app-header">
+  <a class="brand" routerLink="/browser">Minio File Picker</a>
+  <nav aria-label="Navigation principale">
+    <a routerLink="/browser" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Catalogue</a>
+    <a routerLink="/picker" routerLinkActive="active">Sélecteur en modale</a>
+  </nav>
+  <div class="auth-controls">
+    <span *ngIf="auth.authenticated()" class="auth-user">{{ auth.email() || 'Session ouverte' }}</span>
+    <button *ngIf="auth.authenticated(); else loginButton" type="button" (click)="logout()">Se déconnecter</button>
+    <ng-template #loginButton><button type="button" (click)="login()">Se connecter</button></ng-template>
+  </div>
+</header>
+<router-outlet></router-outlet>

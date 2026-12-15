@@ -1,0 +1,65 @@
+<main class="demo-shell">
+  <section class="demo-card" aria-labelledby="page-title">
+    <header class="demo-header">
+      <div>
+        <p class="eyebrow">MINIO FILE PICKER · TEST GATEWAY</p>
+        <h1 id="page-title">Sélecteur en modale</h1>
+      </div>
+    </header>
+
+    <p class="intro">Ouvre la bibliothèque dans une modale et confirme un fichier pour le transmettre à l’application hôte.</p>
+
+    <form class="service-form" (ngSubmit)="validateServiceName()">
+      <label for="service-name">Service à consulter</label>
+      <div class="service-controls">
+        <input id="service-name" name="serviceName" [(ngModel)]="serviceNameInput" autocomplete="off" placeholder="ex. labeau-service" required />
+        <button type="submit" [disabled]="!auth.authenticated() || !serviceNameInput.trim()">Valider</button>
+      </div>
+    </form>
+
+    <section *ngIf="serviceName" class="module-section" aria-live="polite">
+      <label for="module-name">Module transmis au sélecteur</label>
+      <div *ngIf="modulesLoading" class="module-state"><span class="spinner"></span>Chargement des modules de {{ serviceName }}.</div>
+      <div *ngIf="modulesError" class="module-error" role="alert">
+        Impossible de charger les modules de {{ serviceName }}.
+        <button class="link-button" type="button" (click)="retryModules()">Réessayer</button>
+      </div>
+      <select *ngIf="!modulesLoading && !modulesError" id="module-name" name="moduleName" [(ngModel)]="moduleName">
+        <option value="">Tous les modules</option>
+        <option *ngFor="let module of modules" [value]="module">{{ module }}</option>
+      </select>
+      <p *ngIf="!modulesLoading && !modulesError && !modules.length" class="helper">Aucun module déclaré pour ce service. « Tous les modules » reste disponible.</p>
+    </section>
+
+    <button class="choose-button" type="button" (click)="pickerOpen = true"
+      [disabled]="!auth.authenticated() || !serviceName || modulesLoading || modulesError">
+      <span aria-hidden="true">▧</span> Choisir dans la bibliothèque
+    </button>
+
+    <section class="selected-card" aria-live="polite" aria-label="Fichier sélectionné">
+      <ng-container *ngIf="selectedFile; else emptySelection">
+        <div class="file-symbol" aria-hidden="true">{{ selectedFile.format || 'FILE' }}</div>
+        <div class="selected-copy">
+          <span class="selected-label">Fichier confirmé</span>
+          <strong>{{ selectedFile.name }}</strong>
+          <span>resourceId : {{ selectedFile.resourceId }}</span>
+          <span>Module : {{ selectedFile.moduleName || '-' }}</span>
+        </div>
+      </ng-container>
+      <ng-template #emptySelection>
+        <div class="empty-symbol" aria-hidden="true">+</div>
+        <div class="selected-copy">
+          <span class="selected-label">Aucun fichier sélectionné</span>
+          <span>Le dernier choix confirmé apparaîtra ici. Une annulation le conserve.</span>
+        </div>
+      </ng-template>
+    </section>
+
+    <p class="demo-note">Les appels bibliothèque et aperçu passent par HttpClient et l’intercepteur gateway de la démo.</p>
+  </section>
+</main>
+
+<lib-minio-file-picker *ngIf="serviceName" [(open)]="pickerOpen" [serviceName]="serviceName"
+  applicationLabel="Minio-Service" [moduleName]="moduleName"
+  (fileSelected)="onFileSelected($event)" (cancelled)="pickerOpen = false">
+</lib-minio-file-picker>

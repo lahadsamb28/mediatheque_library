@@ -1,0 +1,25 @@
+<div *ngIf="open" class="mfp-backdrop" (click)="onBackdrop($event)">
+  <section #dialog class="mfp-dialog" role="dialog" aria-modal="true"
+    [attr.aria-label]="'Bibliothèque de fichiers ' + (applicationLabel || serviceName)"
+    tabindex="-1" (keydown)="onDialogKeydown($event)">
+    <header class="mfp-header">
+      <div class="mfp-heading">
+        <span class="mfp-brand" aria-hidden="true">▧</span>
+        <div><h1>Bibliothèque de fichiers</h1><p>{{ applicationLabel || serviceName }}</p></div>
+      </div>
+      <button class="icon-button close-button" type="button" aria-label="Fermer" (click)="cancel()">×</button>
+    </header>
+
+    <lib-minio-file-browser class="mfp-content picker-browser" [serviceName]="serviceName"
+      [applicationLabel]="applicationLabel" [moduleName]="moduleName" [showModuleFilter]="false"
+      [loadModules]="false" (selectionChange)="onSelectionChange($event)">
+    </lib-minio-file-browser>
+
+    <footer class="mfp-footer">
+      <p *ngIf="selected" class="selection-summary">Fichier sélectionné : <strong>{{ selected.file.name }}</strong></p>
+      <span class="footer-spacer"></span>
+      <button class="secondary-button" type="button" (click)="cancel()">Annuler</button>
+      <button class="primary-button" type="button" [disabled]="!selected" (click)="confirm()"><span>✓</span> Utiliser ce fichier</button>
+    </footer>
+  </section>
+</div>
