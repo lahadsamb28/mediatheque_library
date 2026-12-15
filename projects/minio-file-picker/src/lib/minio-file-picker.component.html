@@ -12,7 +12,7 @@
 
     <lib-minio-file-browser class="mfp-content picker-browser" [serviceName]="serviceName"
       [applicationLabel]="applicationLabel" [moduleName]="moduleName" [showModuleFilter]="false"
-      [loadModules]="false" (selectionChange)="onSelectionChange($event)">
+      [loadModules]="false" mode="modal" (selectionChange)="onSelectionChange($event)">
     </lib-minio-file-browser>
 
     <footer class="mfp-footer">

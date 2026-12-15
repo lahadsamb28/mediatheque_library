@@ -1,96 +1,117 @@
-<main class="browser-layout" [class.preview-mobile-open]="mobilePreview">
-  <section class="browser-list-panel" aria-label="Fichiers disponibles">
-    <div class="list-toolbar">
-      <div class="toolbar-heading">
-        <h2>Fichiers récents <span *ngIf="pageData">({{ pageData.totalElements }})</span></h2>
-        <p>{{ selectedModuleName ? 'Module : ' + selectedModuleName : 'Tous les modules' }}</p>
-      </div>
-      <div class="browser-controls">
-        <label *ngIf="showModuleFilter" class="module-filter">
-          <span>Module</span>
-          <select [value]="selectedModuleName" (change)="onModuleChange($event)" [disabled]="modulesLoading || modulesError">
-            <option value="">Tous les modules</option>
-            <option *ngFor="let module of modules" [value]="module">{{ module }}</option>
-          </select>
-        </label>
-        <span *ngIf="modulesLoading && showModuleFilter" class="module-message" aria-live="polite">Chargement des modules…</span>
-        <span *ngIf="modulesError && showModuleFilter" class="module-message module-error" role="alert">
-          Modules indisponibles <button type="button" class="text-button" (click)="retryModules()">Réessayer</button>
-        </span>
+<main class="browser-layout" [class.modal-mode]="mode === 'modal'" [class.preview-mobile-open]="mobilePreview">
+  <header class="browser-heading" *ngIf="mode === 'embedded'">
+    <div class="heading-copy">
+      <h1>Bibliothèque {{ applicationLabel || serviceName }}</h1>
+      <p *ngIf="loading && !pageData">Chargement du catalogue MinIO…</p>
+      <p *ngIf="pageData">{{ pageData.totalElements }} fichier{{ pageData.totalElements > 1 ? 's' : '' }} dans le catalogue MinIO</p>
+      <p *ngIf="!loading && !pageData && error">Le catalogue MinIO est momentanément indisponible.</p>
+    </div>
+    <span class="catalogue-badge"><span aria-hidden="true"></span>Bibliothèque</span>
+  </header>
+
+  <div class="browser-main">
+    <section class="browser-list-panel" aria-label="Liste des fichiers">
+      <div class="list-toolbar">
         <label class="search-box">
-          <span aria-hidden="true">⌕</span>
-          <input type="search" aria-label="Rechercher par nom" placeholder="Rechercher un fichier"
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input type="search" aria-label="Rechercher par nom de fichier" placeholder="Rechercher par nom de fichier"
             [value]="searchTerm" (input)="onSearch($event)" />
           <button *ngIf="searchTerm" type="button" aria-label="Effacer la recherche" (click)="clearSearch()">×</button>
         </label>
-      </div>
-    </div>
 
-    <div class="list-body" aria-live="polite" [attr.aria-busy]="loading">
-      <div *ngIf="loading" class="state-card">
-        <span class="spinner" aria-hidden="true"></span><strong>Chargement des fichiers.</strong>
-        <p>Récupération de la bibliothèque {{ applicationLabel || serviceName }}.</p>
-      </div>
-      <div *ngIf="error" class="state-card error-state" role="alert">
-        <span class="state-icon">!</span><strong>Impossible de charger les fichiers</strong>
-        <p>Une erreur technique est survenue lors de la récupération de la bibliothèque {{ applicationLabel || serviceName }}.</p>
-        <button class="text-button" type="button" (click)="retry()">↻ Réessayer</button>
-      </div>
-      <div *ngIf="!loading && !error && pageData?.content?.length === 0" class="state-card">
-        <span class="state-icon">⌕</span>
-        <strong>{{ searchTerm ? 'Aucun fichier trouvé' : 'Aucun fichier disponible' }}</strong>
-        <p *ngIf="searchTerm">Aucun document ne correspond à « {{ searchTerm }} ». Vérifiez l'orthographe ou effacez la recherche.</p>
-        <p *ngIf="!searchTerm">La bibliothèque de l'application {{ applicationLabel || serviceName }} ne contient encore aucun fichier enregistré.</p>
-        <button *ngIf="searchTerm" class="text-button" type="button" (click)="clearSearch()">× Effacer la recherche</button>
-      </div>
-
-      <div *ngIf="!loading && !error && (pageData?.content?.length || 0) > 0" class="file-list" role="listbox" aria-label="Fichiers">
-        <button *ngFor="let file of pageData?.content; trackBy: trackFile" class="file-row" type="button"
-          role="option" [attr.aria-selected]="selected?.resourceId === file.resourceId"
-          [class.selected]="selected?.resourceId === file.resourceId" (click)="select(file)">
-          <span class="file-type-icon" [class.pdf]="isPdf(file)" [class.image]="isImage(file)">{{ iconFor(file) }}</span>
-          <span class="file-copy"><strong [title]="file.name">{{ file.name }}</strong>
-            <span>{{ file.format || 'Fichier' }}<ng-container *ngIf="file.size !== undefined"> · {{ formatSize(file.size) }}</ng-container></span>
-            <span class="file-date">{{ file.createdAt ? (file.createdAt | date:'dd/MM/yyyy') : 'Date inconnue' }}<ng-container *ngIf="file.moduleName"> · {{ file.moduleName }}</ng-container></span>
+        <div *ngIf="showModuleFilter" class="module-filters" role="group" aria-label="Filtrer par module">
+          <button type="button" [attr.aria-pressed]="!selectedModuleName" [class.active]="!selectedModuleName"
+            (click)="onModuleChange('')">Tous</button>
+          <button *ngFor="let module of modules" type="button" [attr.aria-pressed]="selectedModuleName === module"
+            [class.active]="selectedModuleName === module" (click)="onModuleChange(module)">{{ module }}</button>
+          <span *ngIf="modulesLoading" class="module-message" aria-live="polite">Chargement des modules…</span>
+          <span *ngIf="modulesError" class="module-error" role="alert">Modules indisponibles
+            <button type="button" class="text-button" (click)="retryModules()">Réessayer</button>
           </span>
-          <span *ngIf="selected?.resourceId === file.resourceId" class="selected-check" aria-label="Sélectionné">✓</span>
-          <span class="mobile-preview-link" (click)="$event.stopPropagation(); showMobilePreview(file)">Aperçu &gt;</span>
-        </button>
+        </div>
+        <div *ngIf="!showModuleFilter && selectedModuleName" class="fixed-module">Module : {{ selectedModuleName }}</div>
       </div>
-    </div>
 
-    <nav class="pagination" *ngIf="pageData && !loading && !error && pageData.totalPages > 0" aria-label="Pagination">
-      <button type="button" (click)="changePage(pageData.page - 1)" [disabled]="pageData.page <= 0">&lt; <span>Précédent</span></button>
-      <span>Page {{ pageData.page + 1 }} sur {{ pageData.totalPages }}</span>
-      <button type="button" (click)="changePage(pageData.page + 1)" [disabled]="pageData.page + 1 >= pageData.totalPages"><span>Suivant</span> &gt;</button>
-    </nav>
-  </section>
+      <div class="list-body" aria-live="polite" [attr.aria-busy]="loading">
+        <div *ngIf="loading" class="skeleton-list" aria-label="Chargement des fichiers">
+          <div *ngFor="let skeleton of [1, 2, 3, 4, 5]" class="skeleton-row"><span></span><div><i></i><i></i></div></div>
+        </div>
+        <div *ngIf="error" class="state-card error-state" role="alert">
+          <span class="state-icon">!</span><strong>Impossible de charger les fichiers</strong>
+          <p>Une erreur est survenue lors de la récupération de la bibliothèque {{ applicationLabel || serviceName }}.</p>
+          <button class="state-button" type="button" (click)="retry()">Réessayer</button>
+        </div>
+        <div *ngIf="!loading && !error && pageData?.content?.length === 0" class="state-card empty-state">
+          <svg aria-hidden="true" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5M9 13h6M9 17h4"></path></svg>
+          <strong>{{ searchTerm ? 'Aucun résultat pour cette recherche.' : 'La bibliothèque est vide.' }}</strong>
+          <p>{{ searchTerm ? 'Vérifiez le nom ou changez de module.' : 'Aucun fichier n’est disponible pour ce service et ce module.' }}</p>
+          <button *ngIf="searchTerm" class="state-button" type="button" (click)="clearSearch()">Effacer la recherche</button>
+        </div>
 
-  <aside class="preview-panel" aria-label="Aperçu du fichier">
-    <div class="preview-heading">
-      <button class="back-button" type="button" (click)="hideMobilePreview()">&lt; <span>Retour</span></button>
-      <h2>Aperçu</h2>
-      <span *ngIf="selected" class="preview-format">{{ selected.format || 'FICHIER' }}</span>
-    </div>
-    <ng-container *ngIf="selected; else emptyPreview">
+        <div *ngIf="!loading && !error && (pageData?.content?.length || 0) > 0" class="file-list" role="listbox" aria-label="Fichiers">
+          <button *ngFor="let file of pageData?.content; trackBy: trackFile" class="file-row" type="button"
+            role="option" [attr.aria-pressed]="selected?.resourceId === file.resourceId"
+            [attr.aria-selected]="selected?.resourceId === file.resourceId"
+            [class.selected]="selected?.resourceId === file.resourceId" (click)="select(file)">
+            <span class="file-type-icon" [class.pdf]="isPdf(file)" [class.image]="isImage(file)">{{ iconFor(file) }}</span>
+            <span class="file-copy">
+              <strong [title]="file.name">{{ file.name }}</strong>
+              <span>{{ file.moduleName || 'Sans module' }} · {{ file.size !== undefined ? formatSize(file.size) : 'Taille inconnue' }} · {{ file.createdAt ? (file.createdAt | date:'dd/MM/yyyy') : 'Date inconnue' }}</span>
+            </span>
+            <span class="row-chevron" aria-hidden="true">›</span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="pagination" *ngIf="pageData && !loading && !error && pageData.totalPages > 0" aria-label="Pagination">
+        <button type="button" (click)="changePage(pageData.page - 1)" [disabled]="pageData.page <= 0">‹ <span>Précédent</span></button>
+        <span class="page-count"><ng-container *ngIf="mode === 'modal'">Page </ng-container><strong>{{ pageData.page + 1 }}</strong><ng-container *ngIf="mode === 'modal'"> sur {{ pageData.totalPages }}</ng-container><ng-container *ngIf="mode === 'embedded'"> / {{ pageData.totalPages }}</ng-container></span>
+        <button type="button" (click)="changePage(pageData.page + 1)" [disabled]="pageData.page + 1 >= pageData.totalPages"><span>Suivant</span> ›</button>
+      </nav>
+    </section>
+
+    <section class="preview-panel" aria-label="Aperçu du fichier">
+      <header class="preview-toolbar">
+        <button *ngIf="mobilePreview" class="mobile-back" type="button" (click)="hideMobilePreview()" aria-label="Retour à la liste">‹</button>
+        <div class="preview-title">
+          <span class="preview-label">{{ mobilePreview ? selected?.name : 'Aperçu' }}</span>
+          <h2 *ngIf="selected && !mobilePreview" [title]="selected.name">{{ selected.name }}</h2>
+        </div>
+        <button *ngIf="mode === 'embedded' && selected" class="use-file-button" type="button" (click)="useSelectedFile()">Utiliser ce fichier</button>
+      </header>
+
       <div class="preview-stage">
-        <div *ngIf="previewLoading" class="preview-message"><span class="spinner"></span><span>Chargement de l'aperçu.</span></div>
-        <img *ngIf="!previewLoading && previewUrl && isImage(selected)" [src]="previewUrl" [alt]="selected.name" />
-        <iframe *ngIf="!previewLoading && previewUrl && isPdf(selected)" [src]="safePreviewUrl" [title]="'Aperçu de ' + selected.name"></iframe>
-        <div *ngIf="!previewLoading && !previewUrl" class="preview-message"><span class="state-icon">⌕</span><strong>Aperçu indisponible</strong>
-          <span>{{ previewError ? 'Le fichier peut tout de même être sélectionné.' : 'Sélectionnez un fichier image ou PDF pour afficher son aperçu.' }}</span></div>
+        <div *ngIf="previewLoading || (loading && !selected)" class="preview-loading" aria-live="polite">
+          <span>Chargement de l’aperçu…</span>
+          <div class="preview-skeleton"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <ng-container *ngIf="selected && !previewLoading">
+          <img *ngIf="previewUrl && isImage(selected)" [src]="previewUrl" [alt]="selected.name" />
+          <iframe *ngIf="previewUrl && isPdf(selected)" [src]="safePreviewUrl" [title]="'Aperçu de ' + selected.name"></iframe>
+          <div *ngIf="!previewUrl" class="preview-unavailable" role="alert">
+            <svg aria-hidden="true" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5M9 13h6M9 17h4"></path></svg>
+            <strong>Aperçu indisponible</strong>
+            <p>{{ previewError ? 'Ce fichier ne peut pas être affiché pour le moment. Réessayez ou sélectionnez-le quand même.' : 'Ce format de fichier ne peut pas être prévisualisé.' }}</p>
+            <button *ngIf="previewError" class="state-button" type="button" (click)="retryPreview()">Réessayer</button>
+          </div>
+        </ng-container>
+        <div *ngIf="!selected && !previewLoading && !loading" class="preview-empty">
+          <svg aria-hidden="true" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5M9 13h6M9 17h4"></path></svg>
+          <strong>Aucun fichier sélectionné</strong>
+          <p>Choisissez un fichier dans la liste pour voir son aperçu et ses informations.</p>
+        </div>
       </div>
-      <div class="file-details">
-        <h3 [title]="selected.name">{{ selected.name }}</h3>
-        <dl>
-          <div><dt>Format</dt><dd>{{ selected.format || 'Inconnu' }}</dd></div>
-          <div><dt>Taille</dt><dd>{{ selected.size !== undefined ? formatSize(selected.size) : 'Inconnue' }}</dd></div>
-          <div><dt>Date d'ajout</dt><dd>{{ selected.createdAt ? (selected.createdAt | date:'dd/MM/yyyy') : 'Inconnue' }}</dd></div>
-          <div><dt>Module</dt><dd>{{ selected.moduleName || '-' }}</dd></div>
-          <div><dt>ID de la ressource</dt><dd>{{ selected.resourceId }}</dd></div>
-        </dl>
+
+      <dl *ngIf="selected" class="file-details">
+        <div><dt>Format</dt><dd>{{ selected.format || 'Inconnu' }}</dd></div>
+        <div><dt>Taille</dt><dd>{{ selected.size !== undefined ? formatSize(selected.size) : 'Inconnue' }}</dd></div>
+        <div><dt>Date d'ajout</dt><dd>{{ selected.createdAt ? (selected.createdAt | date:'dd/MM/yyyy') : 'Inconnue' }}</dd></div>
+        <div><dt>Module</dt><dd>{{ selected.moduleName || '-' }}</dd></div>
+        <div><dt>ID de la ressource</dt><dd>#{{ selected.resourceId }}</dd></div>
+      </dl>
+      <div *ngIf="mode === 'embedded' && selected" class="mobile-actions">
+        <button class="use-file-button" type="button" (click)="useSelectedFile()">Utiliser ce fichier</button>
       </div>
-    </ng-container>
-    <ng-template #emptyPreview><div class="preview-empty"><span class="state-icon">⌕</span><strong>Aucun fichier sélectionné</strong><p>La prévisualisation s'affichera ici dès qu'un fichier sera sélectionné.</p></div></ng-template>
-  </aside>
+    </section>
+  </div>
 </main>

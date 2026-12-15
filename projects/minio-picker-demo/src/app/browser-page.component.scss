@@ -1,8 +1,2 @@
-:host { display: block; }
-.browser-page { width: min(1380px, calc(100% - 48px)); min-height: 680px; margin: 28px auto 48px; overflow: hidden; background: #fff; border: 1px solid #e1e7ee; border-radius: 14px; }
-.page-heading { min-height: 106px; padding: 18px 25px; display: flex; align-items: center; border-bottom: 1px solid #e1e7ee; }
-.eyebrow { margin: 0 0 8px; color: #17649d; font-size: 10px; font-weight: 800; letter-spacing: .13em; }
-h1 { margin: 0; color: #1d2b3b; font-size: clamp(23px, 4vw, 30px); }
-.page-heading p:last-child { margin: 6px 0 0; color: #607185; font-size: 12px; }
-lib-minio-file-browser { height: 570px; }
-@media (max-width: 760px) { .browser-page { width: calc(100% - 28px); min-height: 620px; } .page-heading { min-height: 100px; padding: 15px 18px; } lib-minio-file-browser { height: 520px; } }
+:host { display: block; min-height: calc(100vh - 66px); }
+.browser-page { min-height: calc(100vh - 66px); }

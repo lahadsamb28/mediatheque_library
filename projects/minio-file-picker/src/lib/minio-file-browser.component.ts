@@ -25,6 +25,7 @@ export class MinioFileBrowserComponent implements OnInit, OnChanges, OnDestroy {
   @Input() moduleName?: string;
   @Input() showModuleFilter = true;
   @Input() loadModules = true;
+  @Input() mode: 'embedded' | 'modal' = 'embedded';
   @Output() readonly moduleNameChange = new EventEmitter<string>();
   @Output() readonly fileSelected = new EventEmitter<MinioFileSelection>();
   @Output() readonly selectionChange = new EventEmitter<MinioFileSelection | null>();
@@ -155,8 +156,8 @@ export class MinioFileBrowserComponent implements OnInit, OnChanges, OnDestroy {
     this.loadPage(0, true);
   }
 
-  onModuleChange(event: Event): void {
-    this.selectedModuleName = (event.target as HTMLSelectElement).value;
+  onModuleChange(moduleName: string): void {
+    this.selectedModuleName = moduleName;
     this.moduleNameChange.emit(this.selectedModuleName);
     this.loadPage(0, true);
   }
@@ -168,6 +169,16 @@ export class MinioFileBrowserComponent implements OnInit, OnChanges, OnDestroy {
 
   retry(): void { this.loadPage(0, true); }
   retryModules(): void { this.reloadModules(); }
+  retryPreview(): void {
+    if (!this.selected) return;
+    this.revokePreview();
+    this.previewRequests.next(this.selected);
+  }
+
+  useSelectedFile(): void {
+    if (!this.selected) return;
+    this.fileSelected.emit({ reference: this.selected.reference, file: this.selected });
+  }
 
   select(file: MinioLibraryFile): void {
     this.mobilePreview = true;
