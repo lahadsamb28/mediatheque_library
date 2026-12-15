@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Médiathèque — Portail COM</title>
+
+<style>@font-face{font-family:Lato;font-weight:400;src:url(../fonts/lato-400.woff2) format('woff2')}@font-face{font-family:Lato;font-weight:700;src:url(../fonts/lato-700.woff2) format('woff2')}@font-face{font-family:Poppins;font-weight:600;src:url(../fonts/poppins-600.woff2) format('woff2')}
+body{margin:0}
+a{color:#00508f}a:hover{color:#003a69}
+button,input{font-family:inherit}
+button{cursor:pointer}
+</style>
+</head>
+<body>
+<div style="min-height: 100vh; background: #f3f6fa; color: #152033; font-family: Lato, system-ui, sans-serif; font-size: 14px">
+  <header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; padding: 10px 32px; background: #ffffff; border-bottom: 1px solid #dfe5ee">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <div aria-hidden="true" style="width: 40px; height: 40px; border-radius: 10px; background: #00508f; color: #ffffff; display: flex; align-items: center; justify-content: center; font-weight: 700; border-bottom: 4px solid #5da423; box-sizing: border-box">SE</div>
+      <div>
+        <div style="font-family: Poppins, sans-serif; font-weight: 600; font-size: 16px">Portail COM — SEN'EAU</div>
+        <div style="color: #566377; font-size: 12px">Médiathèque &amp; ressources internes</div>
+      </div>
+    </div>
+    <nav aria-label="Navigation principale" style="display: flex; gap: 4px; flex-grow: 1">
+      <a href="#accueil" style="display: flex; align-items: center; height: 44px; padding: 0 16px; border-radius: 8px; text-decoration: none; color: #46536a">Accueil</a>
+      <a href="#bibliotheque" aria-current="page" style="display: flex; align-items: center; height: 44px; padding: 0 16px; border-radius: 8px; text-decoration: none; background: #e6f0fa; color: #00508f; font-weight: 700">Médiathèque</a>
+    </nav>
+    <div style="display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: #edf7e6; color: #34660f; font-size: 13px; font-weight: 700">
+      <span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #5da423"></span>MinIO connecté
+    </div>
+  </header>
+
+  <main id="bibliotheque" style="max-width: 1440px; margin: 0 auto; padding: 24px 32px; display: flex; flex-direction: column; gap: 20px">
+    <div>
+      <h1 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 24px">Bibliothèque Portail COM</h1>
+      <p style="margin: 4px 0 0; color: #566377">31 fichiers dans le catalogue MinIO</p>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch">
+      <section aria-label="Liste des fichiers" style="flex: 1 1 390px; max-width: 100%; min-width: 0; display: flex; flex-direction: column; gap: 12px; background: #ffffff; border: 1px solid #dfe5ee; border-radius: 14px; padding: 16px; box-sizing: border-box">
+        <input type="search" aria-label="Rechercher par nom de fichier" placeholder="Rechercher par nom de fichier" value="" style="height: 44px; box-sizing: border-box; width: 100%; padding: 0 14px; border: 1px solid #c5cfdd; border-radius: 10px; font-size: 14px; color: #152033">
+        <div role="group" aria-label="Filtrer par module" style="display: flex; flex-wrap: wrap; gap: 6px">
+          
+            <button type="button" aria-pressed="true" style="height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid #152033; background: #152033; color: #ffffff; font-size: 13px; font-weight: 700">Tous</button>
+          
+            <button type="button" aria-pressed="false" style="height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid #c5cfdd; background: #ffffff; color: #46536a; font-size: 13px; font-weight: 700">Communiqués</button>
+          
+            <button type="button" aria-pressed="false" style="height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid #c5cfdd; background: #ffffff; color: #46536a; font-size: 13px; font-weight: 700">Brèves</button>
+          
+            <button type="button" aria-pressed="false" style="height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid #c5cfdd; background: #ffffff; color: #46536a; font-size: 13px; font-weight: 700">Notes</button>
+          
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px; flex-grow: 1">
+          
+            <button type="button" aria-pressed="true" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 68px; padding: 8px 10px; text-align: left; border: 1px solid #00508f; border-radius: 10px; background: #e6f0fa; color: #152033">
+              <span style="flex: none; width: 40px; height: 44px; border-radius: 8px; background: #fdeaea; color: #a61b1b; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700">PDF</span>
+              <span style="display: flex; flex-direction: column; gap: 3px; min-width: 0; flex-grow: 1">
+                <span title="mise-a-jour-du-reglement-interieur.pdf" style="font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">mise-a-jour-du-reglement-interieur.pdf</span>
+                <span style="font-size: 12px; color: #566377">Communiqués · 142 Ko · 11/12/2026</span>
+              </span>
+            </button>
+          
+            <button type="button" aria-pressed="false" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 68px; padding: 8px 10px; text-align: left; border: 1px solid transparent; border-radius: 10px; background: #ffffff; color: #152033">
+              <span style="flex: none; width: 40px; height: 44px; border-radius: 8px; background: #fdeaea; color: #a61b1b; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700">PDF</span>
+              <span style="display: flex; flex-direction: column; gap: 3px; min-width: 0; flex-grow: 1">
+                <span title="sen-eau-renforce-l-approvisionnement-de-la-banlieue-de-dakar.pdf" style="font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">sen-eau-renforce-l-approvisionnement-de-la-banlieue-de-dakar.pdf</span>
+                <span style="font-size: 12px; color: #566377">Communiqués · 1,9 Mo · 09/12/2026</span>
+              </span>
+            </button>
+          
+            <button type="button" aria-pressed="false" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 68px; padding: 8px 10px; text-align: left; border: 1px solid transparent; border-radius: 10px; background: #ffffff; color: #152033">
+              <span style="flex: none; width: 40px; height: 44px; border-radius: 8px; background: #fdeaea; color: #a61b1b; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700">PDF</span>
+              <span style="display: flex; flex-direction: column; gap: 3px; min-width: 0; flex-grow: 1">
+                <span title="avis-de-coupure-programmee-dakar-plateau.pdf" style="font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">avis-de-coupure-programmee-dakar-plateau.pdf</span>
+                <span style="font-size: 12px; color: #566377">Communiqués · 320 Ko · 09/12/2026</span>
+              </span>
+            </button>
+          
+            <button type="button" aria-pressed="false" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 68px; padding: 8px 10px; text-align: left; border: 1px solid transparent; border-radius: 10px; background: #ffffff; color: #152033">
+              <span style="flex: none; width: 40px; height: 44px; border-radius: 8px; background: #e9f5df; color: #34660f; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700">IMG</span>
+              <span style="display: flex; flex-direction: column; gap: 3px; min-width: 0; flex-grow: 1">
+                <span title="breves-48-couverture.jpg" style="font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">breves-48-couverture.jpg</span>
+                <span style="font-size: 12px; color: #566377">Brèves · 88,3 Ko · 09/12/2026</span>
+              </span>
+            </button>
+          
+            <button type="button" aria-pressed="false" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 68px; padding: 8px 10px; text-align: left; border: 1px solid transparent; border-radius: 10px; background: #ffffff; color: #152033">
+              <span style="flex: none; width: 40px; height: 44px; border-radius: 8px; background: #fdeaea; color: #a61b1b; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700">PDF</span>
+              <span style="display: flex; flex-direction: column; gap: 3px; min-width: 0; flex-grow: 1">
+                <span title="note-de-service-horaires-de-fin-d-annee.pdf" style="font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">note-de-service-horaires-de-fin-d-annee.pdf</span>
+                <span style="font-size: 12px; color: #566377">Notes · 215 Ko · 08/12/2026</span>
+              </span>
+            </button>
+          
+          
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #e6ebf2; padding-top: 12px">
+          <button type="button" disabled="" style="height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid #e1e6ee; background: #f6f8fb; color: #8a95a8">‹ Précédent</button>
+          <span style="color: #46536a">Page <strong>1</strong> sur 7</span>
+          <button type="button" style="height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid #c5cfdd; background: #ffffff; color: #00508f; font-weight: 700">Suivant ›</button>
+        </div>
+      </section>
+
+      <section aria-label="Aperçu du fichier" style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; background: #ffffff; border: 1px solid #dfe5ee; border-radius: 14px; overflow: hidden">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px 20px; border-bottom: 1px solid #e6ebf2">
+          <div style="flex: 1 1 260px; min-width: 0">
+            <div style="font-size: 12px; color: #566377">Aperçu</div>
+            <h2 style="margin: 2px 0 0; font-size: 16px; overflow-wrap: anywhere">mise-a-jour-du-reglement-interieur.pdf</h2>
+          </div>
+          <button type="button" style="height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #c5cfdd; background: #ffffff; color: #00508f; font-weight: 700">Utiliser ce fichier</button>
+          <button type="button" style="height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #00508f; background: #00508f; color: #ffffff; font-weight: 700">Télécharger</button>
+        </div>
+
+        <div style="flex-grow: 1; background: #e9eef5; padding: 24px; display: flex; justify-content: center">
+          
+            <div style="width: 100%; max-width: 560px; min-height: 400px; box-sizing: border-box; background: #ffffff; border-radius: 6px; box-shadow: 0 6px 20px rgba(21,32,51,0.12); padding: 32px 40px; display: flex; flex-direction: column; gap: 14px">
+              <div style="display: flex; justify-content: space-between; gap: 12px; font-size: 12px; color: #00508f; font-weight: 700; border-bottom: 2px solid #5da423; padding-bottom: 10px"><span>SEN'EAU — Direction des Ressources Humaines</span><span style="color: #566377; font-weight: 400">Page 1 / 6</span></div>
+              <div style="font-family: Poppins, sans-serif; font-weight: 600; font-size: 20px; line-height: 1.35; padding-top: 16px">Mise à jour du règlement intérieur — Édition 2026</div>
+              <div aria-hidden="true" style="height: 9px; border-radius: 5px; background: #e8edf4"></div>
+              <div aria-hidden="true" style="height: 9px; width: 92%; border-radius: 5px; background: #e8edf4"></div>
+              <div aria-hidden="true" style="height: 9px; width: 80%; border-radius: 5px; background: #e8edf4"></div>
+              
+                <div style="background: #f0f5fb; border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+                  <div style="font-weight: 700; color: #00508f">Article 4 — Sécurité &amp; accès aux installations</div>
+                  <div aria-hidden="true" style="height: 8px; width: 94%; border-radius: 4px; background: #dbe4ef"></div>
+                  <div aria-hidden="true" style="height: 8px; width: 72%; border-radius: 4px; background: #dbe4ef"></div>
+                </div>
+              
+              <div aria-hidden="true" style="height: 9px; width: 96%; border-radius: 5px; background: #e8edf4"></div>
+              <div aria-hidden="true" style="height: 9px; width: 64%; border-radius: 5px; background: #e8edf4"></div>
+            </div>
+          
+          
+        </div>
+
+        <dl style="margin: 0; padding: 14px 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 12px; border-top: 1px solid #e6ebf2">
+          <div><dt style="font-size: 12px; color: #566377">Format</dt><dd style="margin: 3px 0 0; font-weight: 700">PDF</dd></div>
+          <div><dt style="font-size: 12px; color: #566377">Taille</dt><dd style="margin: 3px 0 0; font-weight: 700">142 Ko</dd></div>
+          <div><dt style="font-size: 12px; color: #566377">Date d'ajout</dt><dd style="margin: 3px 0 0; font-weight: 700">11/12/2026</dd></div>
+          <div><dt style="font-size: 12px; color: #566377">Module</dt><dd style="margin: 3px 0 0; font-weight: 700">Communiqués</dd></div>
+          <div><dt style="font-size: 12px; color: #566377">ID de la ressource</dt><dd style="margin: 3px 0 0; font-weight: 700">#35</dd></div>
+        </dl>
+      </section>
+    </div>
+  </main>
+</div>
+</body>
+</html>

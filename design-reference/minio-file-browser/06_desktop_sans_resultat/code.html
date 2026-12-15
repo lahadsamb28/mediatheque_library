@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recherche sans résultat</title>
+
+<style>@font-face{font-family:Lato;font-weight:400;src:url(../fonts/lato-400.woff2) format('woff2')}@font-face{font-family:Lato;font-weight:700;src:url(../fonts/lato-700.woff2) format('woff2')}@font-face{font-family:Poppins;font-weight:600;src:url(../fonts/poppins-600.woff2) format('woff2')}
+body{margin:0}
+a{color:#00508f}a:hover{color:#003a69}
+button,input{font-family:inherit}
+button{cursor:pointer}
+</style>
+</head>
+<body>
+<div style="min-height: 100vh; background: #f3f6fa; color: #152033; font-family: Lato, system-ui, sans-serif; font-size: 14px">
+  <header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; padding: 10px 32px; background: #ffffff; border-bottom: 1px solid #dfe5ee">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <div aria-hidden="true" style="width: 40px; height: 40px; border-radius: 10px; background: #00508f; color: #ffffff; display: flex; align-items: center; justify-content: center; font-weight: 700; border-bottom: 4px solid #5da423; box-sizing: border-box">SE</div>
+      <div>
+        <div style="font-family: Poppins, sans-serif; font-weight: 600; font-size: 16px">Portail COM — SEN'EAU</div>
+        <div style="color: #566377; font-size: 12px">Médiathèque &amp; ressources internes</div>
+      </div>
+    </div>
+    <nav aria-label="Navigation principale" style="display: flex; gap: 4px; flex-grow: 1">
+      <a href="#accueil" style="display: flex; align-items: center; height: 44px; padding: 0 16px; border-radius: 8px; text-decoration: none; color: #46536a">Accueil</a>
+      <a href="#bibliotheque" aria-current="page" style="display: flex; align-items: center; height: 44px; padding: 0 16px; border-radius: 8px; text-decoration: none; background: #e6f0fa; color: #00508f; font-weight: 700">Médiathèque</a>
+    </nav>
+    <div style="display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: #edf7e6; color: #34660f; font-size: 13px; font-weight: 700">
+      <span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #5da423"></span>MinIO connecté
+    </div>
+  </header>
+
+  <main id="bibliotheque" style="max-width: 1440px; margin: 0 auto; padding: 24px 32px; display: flex; flex-direction: column; gap: 20px">
+    <div>
+      <h1 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 24px">Bibliothèque Portail COM</h1>
+      <p style="margin: 4px 0 0; color: #566377">31 fichiers dans le catalogue MinIO</p>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch">
+      <section aria-label="Liste des fichiers" style="flex: 1 1 390px; max-width: 100%; min-width: 0; display: flex; flex-direction: column; gap: 12px; background: #ffffff; border: 1px solid #dfe5ee; border-radius: 14px; padding: 16px; box-sizing: border-box">
+        <input type="search" aria-label="Rechercher par nom de fichier" placeholder="Rechercher par nom de fichier" value="rapport annuel" style="height: 44px; box-sizing: border-box; width: 100%; padding: 0 14px; border: 1px solid #c5cfdd; border-radius: 10px; font-size: 14px; color: #152033">
+        <div role="group" aria-label="Filtrer par module" style="display: flex; flex-wrap: wrap; gap: 6px">
+          
+            <button type="button" aria-pressed="true" style="height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid #152033; background: #152033; color: #ffffff; font-size: 13px; font-weight: 700">Tous</button>
+          
+            <button type="button" aria-pressed="false" style="height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid #c5cfdd; background: #ffffff; color: #46536a; font-size: 13px; font-weight: 700">Communiqués</button>
+          
+            <button type="button" aria-pressed="false" style="height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid #c5cfdd; background: #ffffff; color: #46536a; font-size: 13px; font-weight: 700">Brèves</button>
+          
+            <button type="button" aria-pressed="false" style="height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid #c5cfdd; background: #ffffff; color: #46536a; font-size: 13px; font-weight: 700">Notes</button>
+          
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px; flex-grow: 1">
+          
+          
+            <p style="margin: 24px 0; text-align: center; color: #566377">Aucun résultat pour cette recherche.<br>Vérifiez le nom ou changez de module.</p>
+<button type="button" style="height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #c5cfdd; background: #ffffff; color: #00508f; font-weight: 700">Effacer la recherche</button>
+          
+        </div>
+        
+</section>
+
+      <section aria-label="Aperçu du fichier" style="flex: 999 1 560px; min-width: 0; min-height: 560px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 32px; text-align: center; background: #ffffff; border: 1px solid #dfe5ee; border-radius: 14px"><svg aria-hidden="true" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#00508f" stroke-width="1.5"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5M9 13h6M9 17h4"></path></svg>
+<h2 style="margin: 0; font-size: 18px">Aucun fichier sélectionné</h2>
+<p style="margin: 0; max-width: 340px; color: #566377">Choisissez un fichier dans la liste pour voir son aperçu et ses informations.</p>
+</section>
+    </div>
+  </main>
+</div>
+</body>
+</html>
