@@ -3,6 +3,7 @@ import {
   Component, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output, SimpleChanges
 } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import { HttpResponse } from '@angular/common/http';
 import { catchError, map, of, Subject, switchMap, takeUntil, timer } from 'rxjs';
 import {
   MinioFilePickerService, MinioFileSelection, MinioLibraryFile, MinioLibraryPage
@@ -41,6 +42,8 @@ export class MinioFileBrowserComponent implements OnInit, OnChanges, OnDestroy {
   error = false;
   previewLoading = false;
   previewError = false;
+  downloading = false;
+  downloadError = false;
   previewUrl?: string;
   safePreviewUrl?: SafeResourceUrl;
   mobilePreview = false;
@@ -50,6 +53,7 @@ export class MinioFileBrowserComponent implements OnInit, OnChanges, OnDestroy {
   private readonly previewRequests = new Subject<MinioLibraryFile | undefined>();
   private readonly stop$ = new Subject<void>();
   private initialized = false;
+  private readonly downloadUrls = new Set<string>();
 
   constructor(private readonly api: MinioFilePickerService, private readonly sanitizer: DomSanitizer) {
     this.requests.pipe(
@@ -180,6 +184,34 @@ export class MinioFileBrowserComponent implements OnInit, OnChanges, OnDestroy {
     this.fileSelected.emit({ reference: this.selected.reference, file: this.selected });
   }
 
+  downloadSelectedFile(): void {
+    if (!this.selected || this.downloading) return;
+
+    // Keep the requested identity stable even if the user selects another row mid-request.
+    const requestedFile = {
+      resourceId: this.selected.resourceId,
+      name: this.selected.name
+    };
+    this.downloading = true;
+    this.downloadError = false;
+    this.api.download(requestedFile.resourceId).pipe(takeUntil(this.stop$)).subscribe({
+      next: (response) => {
+        const blob = response.body;
+        if (!blob) {
+          this.downloading = false;
+          this.downloadError = true;
+          return;
+        }
+        this.saveDownload(response, blob, requestedFile.name);
+        this.downloading = false;
+      },
+      error: () => {
+        this.downloading = false;
+        this.downloadError = true;
+      }
+    });
+  }
+
   select(file: MinioLibraryFile): void {
     this.mobilePreview = true;
     this.setSelected(file);
@@ -212,6 +244,8 @@ export class MinioFileBrowserComponent implements OnInit, OnChanges, OnDestroy {
     this.stop$.next();
     this.stop$.complete();
     this.revokePreview();
+    this.downloadUrls.forEach((url) => URL.revokeObjectURL(url));
+    this.downloadUrls.clear();
   }
 
   private loadPage(page: number, immediate: boolean): void {
@@ -241,5 +275,36 @@ export class MinioFileBrowserComponent implements OnInit, OnChanges, OnDestroy {
     if (this.previewUrl) URL.revokeObjectURL(this.previewUrl);
     this.previewUrl = undefined;
     this.safePreviewUrl = undefined;
+  }
+
+  private saveDownload(response: HttpResponse<Blob>, blob: Blob, fallbackName: string): void {
+    const filename = this.downloadFilename(response, fallbackName);
+    const url = URL.createObjectURL(blob);
+    this.downloadUrls.add(url);
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = filename;
+    anchor.style.display = 'none';
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    window.setTimeout(() => {
+      URL.revokeObjectURL(url);
+      this.downloadUrls.delete(url);
+    }, 1000);
+  }
+
+  private downloadFilename(response: HttpResponse<Blob>, fallback: string): string {
+    const disposition = response.headers.get('Content-Disposition');
+    if (!disposition) return fallback;
+
+    const encoded = disposition.match(/filename\*\s*=\s*(?:UTF-8'')?([^;]+)/i)?.[1]?.trim().replace(/^"|"$/g, '');
+    const plain = disposition.match(/filename\s*=\s*(?:"([^"]+)"|([^;]+))/i);
+    let filename = encoded ?? plain?.[1] ?? plain?.[2]?.trim();
+    if (filename && encoded) {
+      try { filename = decodeURIComponent(filename); } catch { /* Keep the header value if it is not valid URI encoding. */ }
+    }
+    // A Content-Disposition filename is a basename, never a client-side path.
+    return filename?.replace(/[\\/]/g, '_').replace(/[\r\n]/g, '').trim() || fallback;
   }
 }

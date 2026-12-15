@@ -56,6 +56,11 @@ h1, h2, h3, p { margin: 0; }
 .preview-title h2 { margin-top: 2px; overflow-wrap: anywhere; font-size: 16px; font-weight: 700; }
 .use-file-button { min-height: 44px; padding: 0 16px; color: var(--mfb-blue); font-size: 14px; font-weight: 700; border: 1px solid #c5cfdd; border-radius: 10px; background: #fff; }
 .use-file-button:hover { color: var(--mfb-blue-hover); border-color: var(--mfb-blue); background: #f8fbff; }
+.browser-layout:not(.modal-mode) .embedded-file-actions { flex: none; display: flex; align-items: center; gap: 8px; }
+.browser-layout:not(.modal-mode) .download-file-button { min-height: 44px; padding: 0 16px; color: #fff; font-size: 14px; font-weight: 700; border: 1px solid var(--mfb-blue); border-radius: 10px; background: var(--mfb-blue); }
+.browser-layout:not(.modal-mode) .download-file-button:hover:not(:disabled) { background: var(--mfb-blue-hover); border-color: var(--mfb-blue-hover); }
+.browser-layout:not(.modal-mode) .download-file-button:disabled { opacity: .62; cursor: wait; }
+.browser-layout:not(.modal-mode) .download-error { flex: none; padding: 0 20px 10px; color: #a61b1b; font-size: 13px; }
 .mobile-back { display: none; }
 .preview-stage { flex: 1; min-height: 448px; padding: 24px; display: flex; align-items: center; justify-content: center; overflow: auto; background: #e9eef5; }
 .preview-stage > img { max-width: 100%; max-height: 100%; object-fit: contain; }
@@ -134,13 +139,14 @@ h1, h2, h3, p { margin: 0; }
   .page-count { font-size: 14px; }
   .mobile-back { flex: none; display: block; width: 32px; height: 40px; color: var(--mfb-blue); font-size: 28px; line-height: 1; border: 0; background: transparent; }
   .preview-toolbar { min-height: 62px; flex-wrap: nowrap; padding: 10px 16px; }
+  .browser-layout:not(.modal-mode) .embedded-file-actions { display: none; }
   .preview-title { min-width: 0; }
   .preview-label { font-size: 15px; font-weight: 700; }
   .preview-stage { min-height: 0; padding: 14px; }
   .preview-stage iframe { min-height: 200px; }
   .file-details { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 12px 16px; gap: 10px 12px; }
-  .mobile-actions { display: block; flex: none; padding: 10px 16px; border-top: 1px solid #e6ebf2; }
-  .mobile-actions .use-file-button { width: 100%; }
+  .browser-layout:not(.modal-mode) .mobile-actions { display: flex; flex: none; padding: 10px 16px; gap: 8px; border-top: 1px solid #e6ebf2; }
+  .browser-layout:not(.modal-mode) .mobile-actions button { flex: 1; padding-inline: 8px; }
 
   .browser-layout.modal-mode { padding: 0; }
   .modal-mode .browser-main { height: 100%; padding: 0; display: block; position: relative; overflow: hidden; }

@@ -1,4 +1,4 @@
-import { HttpClient, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpParams, HttpResponse } from '@angular/common/http';
 import { Inject, Injectable, InjectionToken, makeEnvironmentProviders } from '@angular/core';
 import { map, Observable } from 'rxjs';
 
@@ -101,6 +101,13 @@ export class MinioFilePickerService {
   preview(resourceId: string): Observable<Blob> {
     return this.http.get(`${this.baseUrl}/preview/${encodeURIComponent(resourceId)}`, {
       responseType: 'blob'
+    });
+  }
+
+  download(resourceId: string): Observable<HttpResponse<Blob>> {
+    return this.http.get(`${this.baseUrl}/download/${encodeURIComponent(resourceId)}`, {
+      responseType: 'blob',
+      observe: 'response'
     });
   }
 

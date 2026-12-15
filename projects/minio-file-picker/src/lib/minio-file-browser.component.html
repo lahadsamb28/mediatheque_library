@@ -77,7 +77,12 @@
           <span class="preview-label">{{ mobilePreview ? selected?.name : 'Aperçu' }}</span>
           <h2 *ngIf="selected && !mobilePreview" [title]="selected.name">{{ selected.name }}</h2>
         </div>
-        <button *ngIf="mode === 'embedded' && selected" class="use-file-button" type="button" (click)="useSelectedFile()">Utiliser ce fichier</button>
+        <div *ngIf="mode === 'embedded' && selected" class="embedded-file-actions">
+          <button class="download-file-button" type="button" [disabled]="downloading" (click)="downloadSelectedFile()">
+            {{ downloading ? 'Téléchargement…' : 'Télécharger' }}
+          </button>
+          <button class="use-file-button" type="button" (click)="useSelectedFile()">Utiliser ce fichier</button>
+        </div>
       </header>
 
       <div class="preview-stage">
@@ -109,7 +114,13 @@
         <div><dt>Module</dt><dd>{{ selected.moduleName || '-' }}</dd></div>
         <div><dt>ID de la ressource</dt><dd>#{{ selected.resourceId }}</dd></div>
       </dl>
+      <p *ngIf="mode === 'embedded' && selected && downloadError" class="download-error" role="alert">
+        Téléchargement impossible. Réessayez.
+      </p>
       <div *ngIf="mode === 'embedded' && selected" class="mobile-actions">
+        <button class="download-file-button" type="button" [disabled]="downloading" (click)="downloadSelectedFile()">
+          {{ downloading ? 'Téléchargement…' : 'Télécharger' }}
+        </button>
         <button class="use-file-button" type="button" (click)="useSelectedFile()">Utiliser ce fichier</button>
       </div>
     </section>
